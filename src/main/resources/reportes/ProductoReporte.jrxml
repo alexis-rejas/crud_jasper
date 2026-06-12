@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+              http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="ProductoReporte"
+              pageWidth="595"
+              pageHeight="842"
+              columnWidth="555"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="20"
+              bottomMargin="20"
+              uuid="b2c3d4e5-f6a7-8901-bcde-f12345678901">
+
+    <parameter name="REPORT_TITLE" class="java.lang.String">
+        <defaultValueExpression><![CDATA["Reporte de Productos"]]></defaultValueExpression>
+    </parameter>
+
+    <queryString>
+        <![CDATA[SELECT id, nombre, categoria, precio, stock FROM productos ORDER BY id]]>
+    </queryString>
+
+    <field name="id"        class="java.lang.Integer"/>
+    <field name="nombre"    class="java.lang.String"/>
+    <field name="categoria" class="java.lang.String"/>
+    <field name="precio"    class="java.lang.Double"/>
+    <field name="stock"     class="java.lang.Integer"/>
+
+    <variable name="TOTAL_STOCK" class="java.lang.Integer" calculation="Sum">
+        <variableExpression><![CDATA[$F{stock}]]></variableExpression>
+    </variable>
+
+    <title>
+        <band height="60">
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="55" backcolor="#21618C"/>
+            </rectangle>
+            <textField>
+                <reportElement x="0" y="10" width="555" height="35" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="20" isBold="true" fontName="SansSerif"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{REPORT_TITLE}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="28">
+            <staticText>
+                <reportElement x="0"   y="0" width="50"  height="28" backcolor="#2980B9" forecolor="#FFFFFF"/>
+                <box><pen lineWidth="0.5" lineColor="#FFFFFF"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font isBold="true" fontName="SansSerif"/>
+                </textElement>
+                <text><![CDATA[ID]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="50"  y="0" width="160" height="28" backcolor="#2980B9" forecolor="#FFFFFF"/>
+                <box><pen lineWidth="0.5" lineColor="#FFFFFF"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font isBold="true" fontName="SansSerif"/>
+                </textElement>
+                <text><![CDATA[Nombre]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="210" y="0" width="150" height="28" backcolor="#2980B9" forecolor="#FFFFFF"/>
+                <box><pen lineWidth="0.5" lineColor="#FFFFFF"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font isBold="true" fontName="SansSerif"/>
+                </textElement>
+                <text><![CDATA[Categoría]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="360" y="0" width="100" height="28" backcolor="#2980B9" forecolor="#FFFFFF"/>
+                <box><pen lineWidth="0.5" lineColor="#FFFFFF"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font isBold="true" fontName="SansSerif"/>
+                </textElement>
+                <text><![CDATA[Precio]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="460" y="0" width="95"  height="28" backcolor="#2980B9" forecolor="#FFFFFF"/>
+                <box><pen lineWidth="0.5" lineColor="#FFFFFF"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font isBold="true" fontName="SansSerif"/>
+                </textElement>
+                <text><![CDATA[Stock]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="22">
+            <textField>
+                <reportElement x="0"   y="0" width="50"  height="22"/>
+                <box><pen lineWidth="0.3" lineColor="#CCCCCC"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="50"  y="0" width="160" height="22"/>
+                <box><pen lineWidth="0.3" lineColor="#CCCCCC"/></box>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="210" y="0" width="150" height="22"/>
+                <box><pen lineWidth="0.3" lineColor="#CCCCCC"/></box>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{categoria}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00">
+                <reportElement x="360" y="0" width="100" height="22"/>
+                <box><pen lineWidth="0.3" lineColor="#CCCCCC"/></box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{precio}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="460" y="0" width="95"  height="22"/>
+                <box><pen lineWidth="0.3" lineColor="#CCCCCC"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{stock}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <summary>
+        <band height="35">
+            <staticText>
+                <reportElement x="360" y="5" width="100" height="25" backcolor="#ECF0F1"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font isBold="true" fontName="SansSerif"/>
+                </textElement>
+                <text><![CDATA[Total Stock:]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="460" y="5" width="95"  height="25" backcolor="#ECF0F1"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font isBold="true" fontName="SansSerif"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$V{TOTAL_STOCK}]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+
+    <pageFooter>
+        <band height="25">
+            <textField>
+                <reportElement x="0" y="0" width="555" height="20"/>
+                <textElement textAlignment="Right">
+                    <font size="9" fontName="SansSerif"/>
+                </textElement>
+                <textFieldExpression><![CDATA["ValleTech  |  Página " + $V{PAGE_NUMBER} + " de " + $V{PAGE_COUNT}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+</jasperReport>
